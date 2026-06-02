@@ -1,5 +1,10 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -10,4 +15,181 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+.vintageFont{
+  font-size: 48px;
+  font-family: 'VT323', monospace;
+  color: #FFFFFF;
+}
+.lcdText{
+  font-family: 'LCD', sans-serif;
+  font-size: 36px;
+  background-color: #473939;
+  min-width: 78px;
+  padding: 0 8px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.borderInside{
+  border-top-width: 8px;
+  border-top-color: rgb(127, 127, 127);
+  border-top-style: solid;
+  border-left-width: 8px;
+  border-left-color: rgb(127, 127, 127);
+  border-left-style: solid;
+  border-bottom-width: 8px;
+  border-bottom-color: rgb(255, 255, 255);
+  border-bottom-style: solid;
+  border-right-width: 8px;
+  border-right-color: rgb(255, 255, 255);
+  border-right-style: solid;
+}
+
+.borderInsideS{
+  border-top-width: 4px;
+  border-top-color: rgb(127, 127, 127);
+  border-top-style: solid;
+  border-left-width: 4px;
+  border-left-color: rgb(127, 127, 127);
+  border-left-style: solid;
+  border-bottom-width: 4px;
+  border-bottom-color: rgb(255, 255, 255);
+  border-bottom-style: solid;
+  border-right-width: 4px;
+  border-right-color: rgb(255, 255, 255);
+  border-right-style: solid;
+}
+
+.borderOutSide{
+  border-top-width: 8px;
+  border-top-color: rgb(255, 255, 255);
+  border-top-style: solid;
+  border-left-width: 8px;
+  border-left-color: rgb(255, 255, 255);
+  border-left-style: solid;
+  border-bottom-width: 8px;
+  border-bottom-color: rgb(127, 127, 127);
+  border-bottom-style: solid;
+  border-right-width: 8px;
+  border-right-color: rgb(127, 127, 127);
+  border-right-style: solid;
+}
+
+.game-shell {
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px 0;
+}
+
+.game-panel {
+  box-sizing: border-box;
+  background-color: #d6d6d6;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.game-hud {
+  background-color: #d6d6d6;
+  padding: 8px;
+}
+
+.game-board-frame {
+  background-color: #d6d6d6;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.game-status {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+}
+
+.game-status > *:first-child {
+  justify-self: start;
+}
+
+.game-status > *:last-child {
+  justify-self: end;
+}
+
+.game-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  box-sizing: border-box;
+}
+
+.board-grid {
+  display: grid;
+  gap: 0;
+  margin: 0 auto;
+}
+
+.game-cell {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: clamp(0.85rem, 2vw, 1.6rem);
+  line-height: 1;
+}
+
+.cell-open {
+  background-color: #b9b9b9;
+  border-top-color: #8a8a8a;
+  border-left-color: #8a8a8a;
+  border-bottom-color: #dcdcdc;
+  border-right-color: #dcdcdc;
+  color: #1f2937;
+}
+
+.button-group {
+  width: min(420px, calc(100vw - 32px));
+  margin: 12px auto 0;
+  display: grid;
+  gap: 10px;
+}
+
+.play-button {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #6b7280;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f3f4f6, #d1d5db);
+  color: #1f2937;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+}
+
+.play-button:hover {
+  transform: translateY(-1px);
+}
+
+.play-button:active {
+  transform: translateY(0);
+}
+
+.play-button.play-button-active {
+  background: linear-gradient(180deg, #22c55e, #15803d);
+  color: #ffffff;
+  border-color: #14532d;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22), 0 0 0 2px rgba(34, 197, 94, 0.22);
 }
