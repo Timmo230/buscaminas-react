@@ -1,9 +1,11 @@
 import { useLocation } from 'react-router-dom';
+import { useState } from "react";
 import Celda from './Celda';
-import { useState } from 'react';
 import Time from './Time';
-import './index.css';
 import Boton from './Boton';
+import TablaPartidas from './TablaPartidas';
+import './index.css';
+
 
 function Tablero(){
 
@@ -43,6 +45,8 @@ function Tablero(){
 
   const [valuesGame, setValuesGame] = useState(Array(totalCeldas).fill(""));
   const [values, setValues] = useState(Array(totalCeldas).fill(""));
+  const [partidas, setPartidas] = useState(() => JSON.parse(localStorage.getItem("partidas")) || []);
+
   const cells = values.map((item, index) => (
     <Celda
       key={index}
@@ -73,7 +77,15 @@ function Tablero(){
       if (valores[i] === "" && valuesGame[i] !== "*") return;
     }
     alert("¡Has ganado!");
+    guardarPartida(resetTime, 100);
     setGameStarted(false);
+  }
+
+  const guardarPartida = (tiempo, porcentaje) => {
+    const nuevaPartida = { nombre: nombre, tiempo: tiempo, porcentaje: porcentaje };
+    const partidasActualizadas = [...partidas, nuevaPartida];
+    setPartidas(partidasActualizadas);
+    localStorage.setItem("partidas", JSON.stringify(partidasActualizadas));
   }
 
   const establecerMinas = () => {
@@ -119,8 +131,14 @@ function Tablero(){
 
     const valoresNuevos = values.slice();
 
-    const perder = () => {
+    const perder = (valores) => {
+      let porcentaje = 0;
       alert("¡Has perdido!");
+      for (let i = 0; i < totalCeldas; i++) {
+        if (valores[i] !== "" && valuesGame[i] !== "*") porcentaje++;
+      }
+      porcentaje = Math.round(porcentaje * 100 / (totalCeldas - totalMinas));
+      guardarPartida(resetTime, porcentaje);
       setValues(Array(totalCeldas).fill(""));
       setGameStarted(false);
       return null;
@@ -130,7 +148,7 @@ function Tablero(){
       if (valoresNuevos[i] !== "") return;
 
       valoresNuevos[i] = valuesGame[i];
-      if (valuesGame[i] === "*") return perder();
+      if (valuesGame[i] === "*") return perder(valoresNuevos);
 
       if (valuesGame[i] === "0") {
         const casillasCercanas = [];
@@ -198,6 +216,7 @@ function Tablero(){
       </div>
 
       <Boton gameStarted={gameStarted} startGame={startGame} detener={detener} />
+      <TablaPartidas partidas={partidas} />
 
     </div>
   );
